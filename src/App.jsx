@@ -975,29 +975,75 @@ export default function App(){
             {page==="market"   &&<Market stocks={stocks} loading={stocksLoading} lastUpdated={lastUpdated} error={stocksError} onRefresh={refreshStocks} onTrade={openTrade}/>}
             {page==="standings"&&<Standings standings={standings} league={league}/>}
             {page==="settings" &&(
-              <div>
-                <div className="page-header">
-                  <div><div className="page-title">SETTINGS</div><div className="page-sub">{league.name}</div></div>
-                </div>
-                <div className="card">
-                  <div className="card-title">Account</div>
-                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0"}}>
-                    <div>
-                      <div style={{fontSize:13,fontWeight:600}}>{profile?.username}</div>
-                      <div style={{fontSize:11,color:"var(--muted)"}}>{user.email}</div>
-                    </div>
-                    <button onClick={handleSignOut} style={{padding:"8px 16px",borderRadius:8,background:"rgba(220,38,38,0.1)",border:"1px solid rgba(220,38,38,0.3)",color:"var(--red)",fontSize:12,fontWeight:600,cursor:"pointer"}}>Sign Out</button>
-                  </div>
-                </div>
-                <div className="card" style={{marginTop:14}}>
-                  <div className="card-title">League Info</div>
-                  <div style={{fontSize:13,marginBottom:8}}><span style={{color:"var(--muted)"}}>League: </span>{league.name}</div>
-                  <div style={{fontSize:13,marginBottom:8}}><span style={{color:"var(--muted)"}}>Invite Code: </span><span style={{fontFamily:"JetBrains Mono",color:"var(--accent)",letterSpacing:2}}>{league.invite_code}</span></div>
-                  <div style={{fontSize:13,marginBottom:8}}><span style={{color:"var(--muted)"}}>Season: </span>Week {league.current_week} of {league.season_length}</div>
-                  <div style={{fontSize:13}}><span style={{color:"var(--muted)"}}>Starting Bankroll: </span>{fmt$(league.starting_bankroll)}</div>
-                </div>
-              </div>
-            )}
+  <div>
+    <div className="page-header">
+      <div><div className="page-title">SETTINGS</div><div className="page-sub">{league.name}</div></div>
+    </div>
+    <div className="card">
+      <div className="card-title">Account</div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0"}}>
+        <div>
+          <div style={{fontSize:13,fontWeight:600}}>{profile?.username}</div>
+          <div style={{fontSize:11,color:"#888"}}>{user.email}</div>
+        </div>
+        <button onClick={handleSignOut} style={{padding:"8px 16px",borderRadius:8,background:"rgba(255,59,92,0.1)",border:"1px solid rgba(255,59,92,0.3)",color:"#ff3b5c",fontSize:12,fontWeight:600,cursor:"pointer"}}>Sign Out</button>
+      </div>
+    </div>
+
+    <div className="card" style={{marginTop:14}}>
+      <div className="card-title">Invite Friends</div>
+      <div style={{textAlign:"center",padding:"8px 0 16px"}}>
+        <div style={{fontSize:12,color:"#888",marginBottom:12}}>Share this code or link with friends to join your league</div>
+        
+        <div style={{background:"#f0fdf8",border:"2px dashed #00e5a0",borderRadius:12,padding:"16px",marginBottom:16}}>
+          <div style={{fontSize:11,color:"#888",marginBottom:4,letterSpacing:1}}>INVITE CODE</div>
+          <div style={{fontFamily:"JetBrains Mono,monospace",fontSize:32,fontWeight:700,color:"#00c27a",letterSpacing:6}}>{league.invite_code}</div>
+        </div>
+
+        <div style={{display:"flex",gap:10,flexDirection:"column"}}>
+          <button onClick={()=>{
+            navigator.clipboard.writeText(league.invite_code);
+            setToast("✅ Invite code copied!");
+            setTimeout(()=>setToast(null),3000);
+          }} style={{width:"100%",padding:"12px",borderRadius:10,background:"#00e5a0",color:"#000",fontSize:14,fontWeight:700,border:"none",cursor:"pointer"}}>
+            📋 Copy Invite Code
+          </button>
+
+          <button onClick={()=>{
+            const link = `https://stockbros-five.vercel.app?join=${league.invite_code}`;
+            navigator.clipboard.writeText(link);
+            setToast("✅ Invite link copied!");
+            setTimeout(()=>setToast(null),3000);
+          }} style={{width:"100%",padding:"12px",borderRadius:10,background:"#f0fdf8",color:"#00a36c",fontSize:14,fontWeight:600,border:"1px solid #00e5a0",cursor:"pointer"}}>
+            🔗 Copy Invite Link
+          </button>
+
+          <button onClick={()=>{
+            const link = `https://stockbros-five.vercel.app?join=${league.invite_code}`;
+            const text = `Join my StockBros fantasy investing league! 📈💸\n\nUse code: ${league.invite_code}\nOr click: ${link}`;
+            if(navigator.share){
+              navigator.share({title:"Join my StockBros league!",text,url:link});
+            } else {
+              navigator.clipboard.writeText(text);
+              setToast("✅ Copied to clipboard!");
+              setTimeout(()=>setToast(null),3000);
+            }
+          }} style={{width:"100%",padding:"12px",borderRadius:10,background:"#111",color:"white",fontSize:14,fontWeight:600,border:"none",cursor:"pointer"}}>
+            📱 Share via Phone
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div className="card" style={{marginTop:14}}>
+      <div className="card-title">League Info</div>
+      <div style={{fontSize:13,marginBottom:8}}><span style={{color:"#888"}}>League: </span>{league.name}</div>
+      <div style={{fontSize:13,marginBottom:8}}><span style={{color:"#888"}}>Season: </span>Week {league.current_week} of {league.season_length}</div>
+      <div style={{fontSize:13}}><span style={{color:"#888"}}>Starting Bankroll: </span>{fmt$(league.starting_bankroll)}</div>
+    </div>
+  </div>
+)
+}
           </div>
         )}
 
