@@ -1,0 +1,25 @@
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface2: #f5f6f8;
+  --border: #e5e7eb;
+  --border2: #d1d5db;
+  --accent: #059669;
+  --accent-dim: rgba(5, 150, 105, 0.1);
+  --accent-border: rgba(5, 150, 105, 0.25);
+  --accent-on: #ffffff;
+  --gold: #d97706;
+  --red: #dc2626;
+  --green: #059669;
+  --text: #111827;
+  --muted: #6b7280;
+  --dim: #e5e7eb;
+  --overlay: rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --nav-h: 60px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
